@@ -13,6 +13,11 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        // Hosts like Render terminate HTTPS at their proxy; trust it so URLs, client IPs (rate limits)
+        // and secure cookies are right. Only in production, where the app always sits behind that proxy.
+        if (env('APP_ENV') === 'production') {
+            $middleware->trustProxies(at: '*');
+        }
         $middleware->web(append: [SecurityHeaders::class]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
