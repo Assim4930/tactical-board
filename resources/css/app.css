@@ -1,0 +1,266 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../js/**/*.js';
+
+@theme {
+    --font-sans: 'Instrument Sans', 'Segoe UI', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Newsreader', Georgia, 'Times New Roman', serif;
+    --font-hand: 'Caveat', 'Segoe Print', cursive;
+
+    /* Paper identity: cream paper, navy ink, graphite pencil, red pencil, yellow highlighter. */
+    --color-paper: #f3eee2;
+    --color-paper-deep: #ebe4d4;
+    --color-sheet: #fbf8f1;
+    --color-rule: #ddd4c1;
+    --color-ink: #1f2a44;
+    --color-ink-soft: #4b5468;
+    --color-graphite: #7a7f89;
+    --color-pencil: #c2412d;
+    --color-marker: #f6dc72;
+}
+
+@layer base {
+    html {
+        color-scheme: light;
+    }
+    body {
+        @apply bg-paper font-sans text-ink-soft antialiased;
+        /* Fine paper grain. */
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .22 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+    ::selection {
+        background: rgb(246 220 114 / 0.7);
+    }
+    [x-cloak] {
+        display: none !important;
+    }
+}
+
+@layer components {
+    /* Buttons: pill shaped, drawn in ink. */
+    .btn {
+        @apply inline-flex h-9 items-center justify-center gap-2 rounded-full border-[1.5px] border-transparent px-4 text-sm font-semibold whitespace-nowrap transition-colors duration-150 select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink disabled:cursor-not-allowed disabled:opacity-40;
+    }
+    .btn-primary {
+        @apply border-ink bg-ink text-sheet hover:bg-ink-soft hover:border-ink-soft;
+    }
+    .btn-ghost {
+        @apply text-ink-soft hover:bg-ink/5 hover:text-ink;
+    }
+    .btn-outline {
+        @apply border-ink bg-transparent text-ink hover:bg-ink/5;
+    }
+    .btn-danger {
+        @apply border-pencil/50 bg-transparent text-pencil hover:bg-pencil/8;
+    }
+    .btn-icon {
+        @apply inline-flex h-9 w-9 items-center justify-center rounded-full text-ink-soft transition-colors hover:bg-ink/6 hover:text-ink focus-visible:outline-2 focus-visible:outline-ink disabled:cursor-not-allowed disabled:opacity-35;
+    }
+
+    /* Form controls: written on a line, like a form on paper. */
+    .field-label {
+        @apply mb-1.5 block text-[11px] font-semibold tracking-[0.1em] text-graphite uppercase;
+    }
+    .input {
+        @apply block h-9 w-full rounded-md border border-rule bg-sheet px-3 text-sm text-ink placeholder:text-graphite/70 transition-colors focus:border-ink focus:ring-2 focus:ring-marker/60 focus:outline-none disabled:opacity-50;
+    }
+    textarea.input {
+        @apply h-auto py-2;
+    }
+    select.input {
+        @apply pr-8;
+    }
+    .input-color {
+        @apply h-9 w-12 cursor-pointer rounded-md border border-rule bg-sheet p-1;
+    }
+    .checkbox {
+        @apply h-4 w-4 rounded border-rule bg-sheet accent-ink;
+    }
+    input[type='range'].range {
+        @apply w-full accent-ink;
+    }
+
+    /* Surfaces */
+    .panel {
+        @apply rounded-[3px] border border-rule bg-sheet shadow-[0_1px_0_#fff_inset,0_1px_2px_rgb(60_45_20/0.08),0_10px_26px_-16px_rgb(60_45_20/0.4)];
+    }
+    .tape {
+        @apply pointer-events-none absolute h-6 w-20 bg-[#e8dec4]/80;
+    }
+    .kbd {
+        @apply inline-flex h-5 min-w-5 items-center justify-center rounded border border-rule bg-sheet px-1 font-mono text-[10px] text-ink-soft;
+    }
+    .eyebrow {
+        @apply text-[11px] font-semibold tracking-[0.16em] text-graphite uppercase;
+    }
+    .hand {
+        @apply font-hand;
+    }
+    .highlight {
+        background: linear-gradient(transparent 58%, rgb(246 220 114 / 0.85) 58%);
+    }
+    .chip {
+        @apply inline-flex h-8 items-center gap-1.5 rounded-full border border-rule bg-sheet px-3 text-[13px] font-medium whitespace-nowrap text-ink-soft transition-colors hover:border-ink-soft hover:text-ink focus-visible:outline-2 focus-visible:outline-ink;
+    }
+    .chip[aria-pressed='true'] {
+        @apply border-ink bg-ink text-sheet;
+    }
+
+    /* Editor tool rail: five labelled tools. */
+    .tool-btn {
+        @apply relative flex w-[68px] shrink-0 flex-col items-center justify-center gap-1 rounded-xl border border-transparent px-1 py-2 text-[11.5px] font-medium text-ink-soft transition-colors duration-150 hover:bg-ink/5 hover:text-ink focus-visible:outline-2 focus-visible:outline-ink;
+    }
+    .tool-btn[aria-pressed='true'] {
+        @apply border-rule bg-sheet text-ink shadow-[0_4px_10px_-8px_rgb(60_45_20/0.6)];
+    }
+    .tool-btn[aria-pressed='true'] .tool-label {
+        background: linear-gradient(transparent 58%, rgb(246 220 114 / 0.85) 58%);
+    }
+
+    /* Inspector tabs */
+    .tab {
+        @apply -mb-px border-b-2 border-transparent px-1 py-3 text-sm font-semibold text-graphite transition-colors hover:text-ink;
+    }
+    .tab[aria-selected='true'] {
+        @apply border-ink text-ink;
+    }
+
+    /* Timeline steps: small index cards. */
+    .step-chip {
+        @apply relative flex h-14 w-32 shrink-0 cursor-pointer flex-col justify-center overflow-hidden rounded-[3px] border border-rule bg-sheet px-3 text-left shadow-[0_6px_14px_-12px_rgb(60_45_20/0.6)] transition-[transform,border-color] hover:border-ink-soft;
+    }
+    .step-chip[aria-current='true'] {
+        @apply -translate-y-0.5 -rotate-1 border-ink;
+    }
+    .step-chip .progress {
+        @apply absolute inset-x-0 bottom-0 h-1 origin-left bg-marker;
+    }
+
+    dialog.modal {
+        @apply m-auto w-[min(92vw,30rem)] rounded-[4px] border border-rule bg-sheet p-0 text-ink-soft shadow-2xl backdrop:bg-ink/30 backdrop:backdrop-blur-[2px];
+    }
+}
+
+/* SVG board */
+.board-svg {
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+}
+.board-svg[data-tool='select'] .tb-player,
+.board-svg[data-tool='select'] .tb-ball,
+.board-svg[data-tool='player'] .tb-player,
+.board-svg[data-tool='opponent'] .tb-player {
+    cursor: grab;
+}
+.board-svg[data-tool='select'] .tb-drawing {
+    cursor: move;
+}
+.board-svg .tb-handle {
+    cursor: crosshair;
+}
+.board-svg[data-tool='player'],
+.board-svg[data-tool='opponent'],
+.board-svg[data-tool='pass'],
+.board-svg[data-tool='run'],
+.board-svg[data-tool='ball'],
+.board-svg[data-tool='defline'],
+.board-svg[data-tool='pressline'],
+.board-svg[data-tool='draw'],
+.board-svg[data-tool='zone'] {
+    cursor: crosshair;
+}
+.board-svg[data-tool='delete'] .tb-player,
+.board-svg[data-tool='delete'] .tb-drawing {
+    cursor: not-allowed;
+}
+.board-svg[data-tool='delete'] .tb-player:hover,
+.board-svg[data-tool='delete'] .tb-drawing:hover {
+    opacity: 0.55;
+}
+/* Previews and ghosts never intercept the pointer (so lines can snap to players). */
+.board-svg .tb-layer-preview,
+.board-svg .tb-layer-ghosts {
+    pointer-events: none;
+}
+.board-svg.is-dragging,
+.board-svg.is-dragging * {
+    cursor: grabbing !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Print sheet: every step of a scenario (see resources/js/ui/export.js). */
+#print-sheet {
+    display: none;
+}
+
+@media print {
+    @page {
+        margin: 12mm;
+    }
+    html,
+    body {
+        height: auto !important;
+        overflow: visible !important;
+        background: #fff !important;
+        color: #0b1220;
+    }
+    body:has(#print-sheet) > :not(#print-sheet) {
+        display: none !important;
+    }
+    #print-sheet {
+        display: block;
+        font-family: var(--font-sans);
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+    #print-sheet header {
+        margin-bottom: 6mm;
+        border-bottom: 1px solid #cbd5e1;
+        padding-bottom: 3mm;
+    }
+    #print-sheet h1 {
+        font-family: var(--font-display);
+        font-size: 20pt;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.02em;
+    }
+    #print-sheet header p {
+        margin-top: 1mm;
+        font-size: 10pt;
+        color: #475569;
+    }
+    #print-sheet header .notes {
+        white-space: pre-line;
+        color: #0b1220;
+    }
+    #print-sheet .steps {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6mm;
+    }
+    #print-sheet figure {
+        break-inside: avoid;
+    }
+    #print-sheet svg {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: 2mm;
+    }
+    #print-sheet figcaption {
+        margin-top: 1.5mm;
+        font-size: 10pt;
+        font-weight: 600;
+    }
+}

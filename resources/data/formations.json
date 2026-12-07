@@ -1,0 +1,83 @@
+{
+    "_comment": "Normalized coordinates (0-100). x runs along the pitch length (home goal at x=0, attacking towards x=100); y runs across the width (y=0 is the top touchline, which is the left-hand side for a team attacking to the right). Shared by PHP (App\\Support\\Formations) and the JS engine.",
+    "presets": {
+        "4-3-3": [
+            { "role": "GK", "number": 1, "x": 5, "y": 50 },
+            { "role": "LB", "number": 3, "x": 21, "y": 14 },
+            { "role": "LCB", "number": 5, "x": 18, "y": 37 },
+            { "role": "RCB", "number": 4, "x": 18, "y": 63 },
+            { "role": "RB", "number": 2, "x": 21, "y": 86 },
+            { "role": "DM", "number": 6, "x": 30, "y": 50 },
+            { "role": "LCM", "number": 8, "x": 37, "y": 31 },
+            { "role": "RCM", "number": 10, "x": 37, "y": 69 },
+            { "role": "LW", "number": 11, "x": 46, "y": 15 },
+            { "role": "ST", "number": 9, "x": 48, "y": 50 },
+            { "role": "RW", "number": 7, "x": 46, "y": 85 }
+        ],
+        "4-2-3-1": [
+            { "role": "GK", "number": 1, "x": 5, "y": 50 },
+            { "role": "LB", "number": 3, "x": 21, "y": 14 },
+            { "role": "LCB", "number": 5, "x": 18, "y": 37 },
+            { "role": "RCB", "number": 4, "x": 18, "y": 63 },
+            { "role": "RB", "number": 2, "x": 21, "y": 86 },
+            { "role": "LDM", "number": 6, "x": 30, "y": 38 },
+            { "role": "RDM", "number": 8, "x": 30, "y": 62 },
+            { "role": "LAM", "number": 11, "x": 41, "y": 17 },
+            { "role": "CAM", "number": 10, "x": 40, "y": 50 },
+            { "role": "RAM", "number": 7, "x": 41, "y": 83 },
+            { "role": "ST", "number": 9, "x": 48, "y": 50 }
+        ],
+        "4-4-2": [
+            { "role": "GK", "number": 1, "x": 5, "y": 50 },
+            { "role": "LB", "number": 3, "x": 21, "y": 14 },
+            { "role": "LCB", "number": 5, "x": 18, "y": 37 },
+            { "role": "RCB", "number": 4, "x": 18, "y": 63 },
+            { "role": "RB", "number": 2, "x": 21, "y": 86 },
+            { "role": "LM", "number": 11, "x": 35, "y": 14 },
+            { "role": "LCM", "number": 8, "x": 33, "y": 38 },
+            { "role": "RCM", "number": 6, "x": 33, "y": 62 },
+            { "role": "RM", "number": 7, "x": 35, "y": 86 },
+            { "role": "LS", "number": 10, "x": 46, "y": 39 },
+            { "role": "RS", "number": 9, "x": 46, "y": 61 }
+        ],
+        "3-5-2": [
+            { "role": "GK", "number": 1, "x": 5, "y": 50 },
+            { "role": "LCB", "number": 5, "x": 19, "y": 28 },
+            { "role": "CB", "number": 4, "x": 17, "y": 50 },
+            { "role": "RCB", "number": 6, "x": 19, "y": 72 },
+            { "role": "LWB", "number": 3, "x": 33, "y": 9 },
+            { "role": "LCM", "number": 8, "x": 35, "y": 34 },
+            { "role": "DM", "number": 14, "x": 29, "y": 50 },
+            { "role": "RCM", "number": 10, "x": 35, "y": 66 },
+            { "role": "RWB", "number": 2, "x": 33, "y": 91 },
+            { "role": "LS", "number": 11, "x": 46, "y": 40 },
+            { "role": "RS", "number": 9, "x": 46, "y": 60 }
+        ],
+        "3-4-3": [
+            { "role": "GK", "number": 1, "x": 5, "y": 50 },
+            { "role": "LCB", "number": 5, "x": 19, "y": 28 },
+            { "role": "CB", "number": 4, "x": 17, "y": 50 },
+            { "role": "RCB", "number": 6, "x": 19, "y": 72 },
+            { "role": "LM", "number": 3, "x": 33, "y": 11 },
+            { "role": "LCM", "number": 8, "x": 31, "y": 38 },
+            { "role": "RCM", "number": 10, "x": 31, "y": 62 },
+            { "role": "RM", "number": 2, "x": 33, "y": 89 },
+            { "role": "LW", "number": 11, "x": 45, "y": 19 },
+            { "role": "ST", "number": 9, "x": 48, "y": 50 },
+            { "role": "RW", "number": 7, "x": 45, "y": 81 }
+        ],
+        "5-3-2": [
+            { "role": "GK", "number": 1, "x": 5, "y": 50 },
+            { "role": "LWB", "number": 3, "x": 24, "y": 9 },
+            { "role": "LCB", "number": 5, "x": 18, "y": 30 },
+            { "role": "CB", "number": 4, "x": 16, "y": 50 },
+            { "role": "RCB", "number": 6, "x": 18, "y": 70 },
+            { "role": "RWB", "number": 2, "x": 24, "y": 91 },
+            { "role": "LCM", "number": 8, "x": 34, "y": 30 },
+            { "role": "CM", "number": 10, "x": 32, "y": 50 },
+            { "role": "RCM", "number": 7, "x": 34, "y": 70 },
+            { "role": "LS", "number": 11, "x": 45, "y": 39 },
+            { "role": "RS", "number": 9, "x": 45, "y": 61 }
+        ]
+    }
+}
