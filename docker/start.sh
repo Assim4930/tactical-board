@@ -21,4 +21,10 @@ php artisan route:cache
 php artisan view:cache
 php artisan migrate --force
 
+# The steps above ran as root; Apache runs as www-data and must be able to write these.
+chown -R www-data:www-data storage bootstrap/cache
+
+# Print the app's own status for a few pages to the deploy log (diagnostics only, never fatal).
+runuser -u www-data -- php docker/smoke.php || true
+
 exec apache2-foreground
