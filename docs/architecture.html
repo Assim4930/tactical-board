@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مخطط Tactical Board</title>
+<meta name="claude:search" content="Architecture diagram of a Laravel football tactics board web app, written in Arabic on a paper-style page. It shows how the browser editor, the Laravel server layers and the SQLite database connect, the path of an autosave, the data model, every route with its protection, and the security layers with the daily automated check.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm engineering notebook, the app's own paper identity (user-approved brand).
+   IDEA: a coach's taped sheet of paper explaining the club's own machinery.
+   PICTURE: one large layered system drawing: browser, Laravel layers, database.
+   COLOUR and TYPE: paper, navy ink, red pencil for security, yellow highlighter for the save path; Naskh headings, Plex Sans Arabic body, Caveat notes.
+   LAYOUT: title band then the big drawing on a taped sheet, then flow, data, routes, security bands. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#f3eee2,#161b27);--sheet:light-dark(#fbf8f1,#1e2433);--ink:light-dark(#1f2a44,#ece6d8);
+ --soft:light-dark(#4b5468,#b9b4a8);--rule:light-dark(#ddd4c1,#343b4d);--pencil:light-dark(#c2412d,#ef7a63);
+ --marker:light-dark(#f6dc72,#7a6623);--tape:light-dark(#e8dfc4cc,#4a4535cc)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2{font-family:"Noto Naskh Arabic",serif;font-weight:700;line-height:1.2;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(32px,5vw,48px)}h2{font-size:clamp(24px,3vw,32px)}
+p{max-width:68ch;margin:.3em 0 1em;color:var(--soft)}
+.hand{font-family:Caveat,cursive;font-size:22px;color:var(--pencil)}
+.hl{background:linear-gradient(transparent 55%,var(--marker) 55%);padding:0 .15em}
+.sheet{position:relative;background:var(--sheet);border:1px solid var(--rule);border-radius:4px;box-shadow:0 14px 30px -18px #0005;padding:clamp(12px,2.5vw,28px)}
+.sheet::before,.sheet::after{content:"";position:absolute;top:-12px;width:110px;height:26px;background:var(--tape);transform:rotate(-3deg)}
+.sheet::before{right:8%}.sheet::after{left:8%;transform:rotate(4deg)}
+figure{margin:0}figcaption{font-size:14px;color:var(--soft);margin-top:12px}
+svg.d{display:block;width:100%;height:auto;color:var(--ink);direction:ltr}
+.scroll{overflow-x:auto}
+.nav{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:15px}
+.nav a{color:var(--ink);text-decoration:none;border-bottom:2px solid var(--marker)}
+.nav a:focus-visible,a:focus-visible{outline:2px solid var(--pencil);outline-offset:3px}
+.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px}
+.flow li{background:var(--sheet);border:1px solid var(--rule);border-radius:4px;padding:14px 16px}
+.flow b{display:block;font-size:16px;margin-bottom:4px}
+.flow code,td code{font-size:13px;direction:ltr;unicode-bidi:isolate}
+.flow span{font-size:14px;color:var(--soft)}
+.flow li.sec{border-color:var(--pencil)}.flow li.sec b{color:var(--pencil)}
+table{width:100%;border-collapse:collapse;background:var(--sheet);font-size:15px}
+th,td{text-align:start;padding:9px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;font-size:14px;color:var(--soft)}
+.m{font-family:ui-monospace,Consolas,monospace;font-size:13px;direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.tag{display:inline-block;font-size:13px;border:1px solid var(--rule);border-radius:99px;padding:0 8px;margin:1px 0 1px 4px;white-space:nowrap}
+.tag.r{border-color:var(--pencil);color:var(--pencil)}
+.cols{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:start}
+.cols ul{margin:0;padding-inline-start:1.2em}.cols li{margin-bottom:8px}
+@media(max-width:800px){.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+
+<header class="band" style="padding-bottom:12px"><div class="wrap">
+  <h1>كيف يشتغل <span class="hl">Tactical Board</span> من الداخل</h1>
+  <p>كل طلب من المتصفح يمرّ على طبقة حماية واحدة في Laravel، ثم على متحكّم يتأكد إن اللوحة ملكك، وبعدها يتنقّى ويُحفظ في SQLite دفعة واحدة. صورة التشكيلة ترسمها الصفحة نفسها في المتصفح، فما تمرّ على السيرفر أبداً.</p>
+  <nav class="nav" aria-label="أقسام الصفحة"><a href="#map">الخريطة</a><a href="#save">رحلة الحفظ</a><a href="#data">قاعدة البيانات</a><a href="#routes">المسارات</a><a href="#security">الحماية والفحص</a></nav>
+</div></header>
+
+<section class="band" id="map" style="padding-top:20px"><div class="wrap">
+<div class="sheet"><figure>
+<svg class="d" viewBox="0 0 1000 740" role="img" aria-label="المتصفح يرسل الطلبات عبر طبقة الحماية إلى متحكمات Laravel، التي تتحقق من الملكية وتنقّي البيانات ثم تحفظها في SQLite">
+<defs>
+ <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker>
+ <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c2412d"/></marker>
+</defs>
+<g font-family="IBM Plex Sans Arabic,sans-serif" font-size="14" fill="currentColor" text-anchor="middle">
+ <!-- bands -->
+ <rect x="10" y="10" width="980" height="200" rx="6" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-dasharray="5 5"/>
+ <text x="975" y="34" text-anchor="end" font-size="15" font-weight="600">المتصفح</text>
+ <rect x="10" y="260" width="980" height="330" rx="6" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-dasharray="5 5"/>
+ <text x="320" y="286" font-size="15" font-weight="600">السيرفر · Laravel 13</text>
+ <rect x="10" y="630" width="980" height="100" rx="6" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-dasharray="5 5"/>
+ <text x="320" y="656" font-size="15" font-weight="600">قاعدة البيانات · SQLite</text>
+
+ <!-- browser -->
+ <rect x="40" y="50" width="250" height="140" rx="4" fill="none" stroke="currentColor" stroke-width="1.6"/>
+ <text x="165" y="80" font-weight="600" font-size="16">صفحات Blade</text>
+ <text x="165" y="108">الرئيسية · الدخول · التسجيل</text>
+ <text x="165" y="132">لوحاتي · الملف الشخصي</text>
+ <text x="165" y="168" font-size="12" opacity=".7">Alpine.js + Tailwind</text>
+
+ <rect x="320" y="50" width="380" height="140" rx="4" fill="none" stroke="currentColor" stroke-width="2.4"/>
+ <text x="510" y="80" font-weight="600" font-size="16">المحرّر · editor.js</text>
+ <rect x="335" y="98" width="110" height="74" rx="3" fill="currentColor" fill-opacity=".06"/>
+ <text x="390" y="122" font-weight="600">engine</text><text x="390" y="142" font-size="12">store · history</text><text x="390" y="160" font-size="12">timeline</text>
+ <rect x="455" y="98" width="110" height="74" rx="3" fill="currentColor" fill-opacity=".06"/>
+ <text x="510" y="122" font-weight="600">render</text><text x="510" y="142" font-size="12">ملعب SVG</text><text x="510" y="160" font-size="12">لاعبين · رسومات</text>
+ <rect x="575" y="98" width="110" height="74" rx="3" fill="#f6dc72" fill-opacity=".55"/>
+ <text x="630" y="122" font-weight="600">ui</text><text x="630" y="142" font-size="12">بطاقة التشكيلة</text><text x="630" y="160" font-size="12">تصدير PNG/SVG</text>
+
+ <rect x="730" y="50" width="230" height="140" rx="4" fill="none" stroke="currentColor" stroke-width="1.6"/>
+ <text x="845" y="80" font-weight="600" font-size="16">العارض · viewer.js</text>
+ <text x="845" y="108">لوحة مشتركة للقراءة فقط</text>
+ <text x="845" y="132">بدون تسجيل دخول</text>
+
+ <!-- browser -> server arrows (labels to the side of each line) -->
+ <line x1="165" y1="190" x2="165" y2="298" stroke="currentColor" stroke-width="1.6" marker-end="url(#ar)"/>
+ <text x="175" y="236" text-anchor="start" font-size="12">نماذج + CSRF</text>
+ <line x1="470" y1="190" x2="470" y2="298" stroke="currentColor" stroke-width="3" marker-end="url(#ar)"/>
+ <text x="460" y="228" text-anchor="end" font-size="12" font-weight="600">PUT JSON</text>
+ <text x="460" y="244" text-anchor="end" font-size="12">حفظ تلقائي</text>
+ <line x1="845" y1="190" x2="845" y2="298" stroke="currentColor" stroke-width="1.6" marker-end="url(#ar)"/>
+ <text x="855" y="236" text-anchor="start" font-size="12">GET /s/{token}</text>
+ <path d="M620 298 C620 250 620 240 620 194" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="4 4" marker-end="url(#ar)"/>
+ <text x="610" y="228" text-anchor="end" font-size="12">HTML + إعدادات</text>
+
+ <!-- middleware strip -->
+ <rect x="40" y="300" width="920" height="46" rx="4" fill="#c2412d" fill-opacity=".1" stroke="#c2412d" stroke-width="1.6"/>
+ <text x="500" y="329" fill="#c2412d" font-weight="600">طبقة الحماية: جلسة مشفّرة · CSRF · رؤوس أمان · auth · حدود الطلبات</text>
+
+ <!-- controllers -->
+ <g font-size="13">
+  <rect x="40" y="380" width="160" height="56" rx="4" fill="none" stroke="currentColor" stroke-width="1.4"/>
+  <text x="120" y="404" font-weight="600">Auth</text><text x="120" y="424" font-size="12">دخول · تسجيل · خروج</text>
+  <rect x="220" y="380" width="200" height="56" rx="4" fill="#f6dc72" fill-opacity=".45" stroke="currentColor" stroke-width="2.2"/>
+  <text x="320" y="404" font-weight="600">BoardController</text><text x="320" y="424" font-size="12">عرض · حفظ · نسخ · حذف</text>
+  <rect x="440" y="380" width="150" height="56" rx="4" fill="none" stroke="currentColor" stroke-width="1.4"/>
+  <text x="515" y="404" font-weight="600">BoardShare</text><text x="515" y="424" font-size="12">تفعيل/إلغاء الرابط</text>
+  <rect x="610" y="380" width="160" height="56" rx="4" fill="none" stroke="currentColor" stroke-width="1.4"/>
+  <text x="690" y="404" font-weight="600">CustomFormation</text><text x="690" y="424" font-size="12">تشكيلاتك المحفوظة</text>
+  <rect x="790" y="380" width="170" height="56" rx="4" fill="none" stroke="currentColor" stroke-width="1.4"/>
+  <text x="875" y="404" font-weight="600">SharedBoard</text><text x="875" y="424" font-size="12">رمز من 48 حرف</text>
+ </g>
+ <line x1="470" y1="346" x2="340" y2="378" stroke="currentColor" stroke-width="3" marker-end="url(#ar)"/>
+
+ <!-- services -->
+ <rect x="150" y="490" width="220" height="70" rx="4" fill="none" stroke="#c2412d" stroke-width="1.8"/>
+ <text x="260" y="518" font-weight="600" fill="#c2412d">TacticalBoardPolicy</text>
+ <text x="260" y="542" font-size="12">مو صاحبها؟ ← 404</text>
+ <rect x="400" y="490" width="220" height="70" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/>
+ <text x="510" y="518" font-weight="600">BoardDocument</text>
+ <text x="510" y="542" font-size="12">تنقية وتحقق · حد 2MB</text>
+ <rect x="650" y="490" width="220" height="70" rx="4" fill="#f6dc72" fill-opacity=".45" stroke="currentColor" stroke-width="2.2"/>
+ <text x="760" y="518" font-weight="600">BoardService</text>
+ <text x="760" y="542" font-size="12">حفظ داخل transaction</text>
+ <line x1="290" y1="436" x2="270" y2="488" stroke="#c2412d" stroke-width="1.8" marker-end="url(#arr)"/>
+ <text x="290" y="470" text-anchor="start" font-size="12" fill="#c2412d">ملكك؟</text>
+ <line x1="370" y1="525" x2="398" y2="525" stroke="currentColor" stroke-width="2.4" marker-end="url(#ar)"/>
+ <line x1="620" y1="525" x2="648" y2="525" stroke="currentColor" stroke-width="2.4" marker-end="url(#ar)"/>
+
+ <!-- service/controllers -> db -->
+ <line x1="760" y1="560" x2="560" y2="668" stroke="currentColor" stroke-width="2.4" marker-end="url(#ar)"/>
+ <text x="690" y="618" text-anchor="start" font-size="12">Eloquent</text>
+ <line x1="875" y1="436" x2="875" y2="668" stroke="currentColor" stroke-width="1.4" marker-end="url(#ar)"/>
+ <text x="885" y="610" text-anchor="start" font-size="12">قراءة فقط</text>
+ <line x1="120" y1="436" x2="120" y2="668" stroke="currentColor" stroke-width="1.4" marker-end="url(#ar)"/>
+
+ <!-- tables -->
+ <g font-size="13">
+  <rect x="40" y="670" width="150" height="44" rx="3" fill="currentColor" fill-opacity=".06" stroke="currentColor"/><text x="115" y="697">users</text>
+  <rect x="210" y="670" width="130" height="44" rx="3" fill="currentColor" fill-opacity=".06" stroke="currentColor"/><text x="275" y="697">sessions</text>
+  <rect x="360" y="670" width="190" height="44" rx="3" fill="currentColor" fill-opacity=".06" stroke="currentColor"/><text x="455" y="697">tactical_boards</text>
+  <rect x="570" y="670" width="200" height="44" rx="3" fill="currentColor" fill-opacity=".06" stroke="currentColor"/><text x="670" y="697">tactical_scenarios</text>
+  <rect x="790" y="670" width="170" height="44" rx="3" fill="currentColor" fill-opacity=".06" stroke="currentColor"/><text x="875" y="697">custom_formations</text>
+ </g>
+</g>
+</svg>
+<figcaption>الخط العريض هو مسار الحفظ التلقائي من المحرّر لين قاعدة البيانات. اللون الأحمر يوضّح نقاط الحماية: كل طلب يمرّ على شريط الحماية، وكل لوحة تُفحص ملكيتها قبل أي عرض أو تعديل.</figcaption>
+</figure></div>
+</div></section>
+
+<section class="band" id="save"><div class="wrap">
+ <h2>رحلة الحفظ التلقائي</h2>
+ <p>تحرّك لاعب في المحرّر، وبعد لحظات يرسل المتصفح اللوحة كاملة. هذي المحطات اللي تمرّ عليها بالترتيب:</p>
+ <ol class="flow">
+  <li><b>المحرّر</b><span>يجمع اللوحة كاملة كـ JSON ويرسلها بـ <code>PUT /boards/{id}</code> مع رمز CSRF.</span></li>
+  <li class="sec"><b>حدود الطلبات</b><span>120 حفظ بالدقيقة لكل مستخدم كحد أعلى، والزيادة تُرفض بـ 429.</span></li>
+  <li class="sec"><b>تسجيل الدخول والملكية</b><span>لازم تكون مسجّل دخول وصاحب اللوحة، وإلا يرجع 404 كأنها ما وُجدت.</span></li>
+  <li><b>الحجم والتنقية</b><span>أقصى حجم 2MB، وكل لاعب ولون ونقطة يُتحقق منه، وأي حقل غريب ينحذف.</span></li>
+  <li><b>الحفظ</b><span>اللوحة وسيناريوهاتها تنحفظ بعملية واحدة. إذا فشلت أي خطوة ما يتغير شي.</span></li>
+  <li><b>الرد</b><span>يرجع النسخة المحفوظة، والمحرّر يكتب «✓ all changes saved».</span></li>
+ </ol>
+</div></section>
+
+<section class="band" id="data"><div class="wrap">
+ <h2>قاعدة البيانات</h2>
+ <p>كل لوحة لها مالك واحد، وكل سيناريو تابع للوحة واحدة. محتوى السيناريو من لاعبين وخطوات ورسومات ينحفظ كـ JSON في عمود واحد.</p>
+ <div class="sheet"><figure>
+ <svg class="d" viewBox="0 0 1000 300" role="img" aria-label="المستخدم يملك لوحات وتشكيلات وجلسات، وكل لوحة تحتوي سيناريوهات">
+ <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+ <g font-family="ui-monospace,Consolas,monospace" font-size="13" fill="currentColor">
+  <rect x="20" y="70" width="200" height="140" rx="4" fill="none" stroke="currentColor" stroke-width="2"/>
+  <text x="36" y="98" font-weight="700" font-size="15">users</text>
+  <text x="36" y="126">id</text><text x="36" y="148">name · email</text><text x="36" y="170">password (bcrypt)</text>
+
+  <rect x="320" y="20" width="270" height="200" rx="4" fill="#f6dc72" fill-opacity=".16" stroke="currentColor" stroke-width="2"/>
+  <text x="336" y="48" font-weight="700" font-size="15">tactical_boards</text>
+  <text x="336" y="76">id (ULID) · user_id</text><text x="336" y="98">title · description</text><text x="336" y="120">formation</text>
+  <text x="336" y="142">pitch_settings (json)</text><text x="336" y="164">board_data (json)</text>
+  <text x="336" y="186" fill="#c2412d">share_token · is_public</text>
+
+  <rect x="690" y="20" width="290" height="150" rx="4" fill="none" stroke="currentColor" stroke-width="2"/>
+  <text x="706" y="48" font-weight="700" font-size="15">tactical_scenarios</text>
+  <text x="706" y="76">id (UUID) · tactical_board_id</text><text x="706" y="98">title · sort_order</text>
+  <text x="706" y="120">sequence_data (json)</text><text x="706" y="142" font-size="12" opacity=".75">players · steps · drawings</text>
+
+  <rect x="320" y="240" width="270" height="52" rx="4" fill="none" stroke="currentColor" stroke-width="1.6"/>
+  <text x="336" y="262" font-weight="700">custom_formations</text><text x="336" y="282">user_id · name · positions</text>
+  <rect x="20" y="240" width="200" height="52" rx="4" fill="none" stroke="currentColor" stroke-width="1.6"/>
+  <text x="36" y="262" font-weight="700">sessions</text><text x="36" y="282">user_id · ip · payload</text>
+
+  <line x1="220" y1="120" x2="318" y2="120" stroke="currentColor" stroke-width="1.6" marker-end="url(#ar2)"/><text x="248" y="112">1 → n</text>
+  <line x1="590" y1="95" x2="688" y2="95" stroke="currentColor" stroke-width="1.6" marker-end="url(#ar2)"/><text x="618" y="87">1 → n</text>
+  <path d="M200 210 L200 228 L330 228 L330 238" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#ar2)"/>
+  <line x1="120" y1="210" x2="120" y2="238" stroke="currentColor" stroke-width="1.6" marker-end="url(#ar2)"/>
+  <text x="610" y="200" font-family="Caveat,cursive" font-size="22" fill="#c2412d">حذف اللوحة يحذف سيناريوهاتها</text>
+ </g></svg>
+ <figcaption>الأحمر حقول المشاركة: الرمز ينولد من جديد كل مرة تفعّل فيها المشاركة، فالرابط اللي ألغيته ما يرجع يشتغل.</figcaption>
+ </figure></div>
+</div></section>
+
+<section class="band" id="routes"><div class="wrap">
+ <h2>المسارات وحمايتها</h2>
+ <p>كل عنوان في الموقع، وش يسوي، ووش يحميه. الأحمر تعني حماية فيها فحص ملكية أو حد للطلبات.</p>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>الطلب</th><th>المسار</th><th>وش يسوي</th><th>الحماية</th></tr></thead>
+  <tbody>
+   <tr><td class="m">GET</td><td class="m">/</td><td>الصفحة الرئيسية أو تحويل للوحاتك</td><td><span class="tag">عام</span></td></tr>
+   <tr><td class="m">GET · POST</td><td class="m">/login</td><td>تسجيل الدخول</td><td><span class="tag">ضيوف فقط</span><span class="tag r">5 محاولات للحساب</span><span class="tag r">20/دقيقة للعنوان</span></td></tr>
+   <tr><td class="m">GET · POST</td><td class="m">/register</td><td>حساب جديد</td><td><span class="tag">ضيوف فقط</span><span class="tag r">6/دقيقة</span></td></tr>
+   <tr><td class="m">POST</td><td class="m">/logout</td><td>تسجيل خروج وإبطال الجلسة</td><td><span class="tag">auth</span><span class="tag">CSRF</span></td></tr>
+   <tr><td class="m">GET · PUT</td><td class="m">/profile</td><td>الاسم والإيميل</td><td><span class="tag">auth</span></td></tr>
+   <tr><td class="m">PUT</td><td class="m">/profile/password</td><td>تغيير كلمة المرور</td><td><span class="tag">auth</span><span class="tag r">كلمة المرور الحالية</span><span class="tag r">6/دقيقة</span></td></tr>
+   <tr><td class="m">GET · POST</td><td class="m">/boards</td><td>لوحاتي وإنشاء لوحة</td><td><span class="tag">auth</span><span class="tag r">30/دقيقة</span></td></tr>
+   <tr><td class="m">GET · PUT · DELETE</td><td class="m">/boards/{board}</td><td>فتح المحرّر، حفظ، حذف</td><td><span class="tag">auth</span><span class="tag r">المالك فقط ← 404</span><span class="tag r">120/دقيقة للحفظ</span></td></tr>
+   <tr><td class="m">POST</td><td class="m">/boards/{board}/duplicate</td><td>نسخة خاصة من اللوحة</td><td><span class="tag">auth</span><span class="tag r">المالك فقط</span></td></tr>
+   <tr><td class="m">POST · DELETE</td><td class="m">/boards/{board}/share</td><td>تفعيل أو إلغاء رابط المشاركة</td><td><span class="tag">auth</span><span class="tag r">المالك فقط</span><span class="tag r">20/دقيقة</span></td></tr>
+   <tr><td class="m">POST · DELETE</td><td class="m">/formations</td><td>حفظ وحذف تشكيلاتك</td><td><span class="tag">auth</span><span class="tag r">المالك فقط</span></td></tr>
+   <tr><td class="m">GET</td><td class="m">/s/{token}</td><td>عرض لوحة مشتركة للقراءة</td><td><span class="tag">عام</span><span class="tag r">رمز 48 حرف</span><span class="tag r">60/دقيقة</span></td></tr>
+  </tbody>
+ </table></div>
+</div></section>
+
+<section class="band" id="security"><div class="wrap cols">
+ <div>
+  <h2>طبقات الحماية</h2>
+  <ul>
+   <li><b>الملكية:</b> أي لوحة مو لك ترجع 404، فما تقدر حتى تعرف إنها موجودة.</li>
+   <li><b>الحفظ:</b> ما تقدر تسرق سيناريو من لوحة ثانية، وحقول المالك والمشاركة تنتجاهل لو انرسلت مع الحفظ.</li>
+   <li><b>الدخول:</b> 5 محاولات خاطئة تقفل الحساب مؤقتاً، و20 محاولة بالدقيقة كحد لكل عنوان IP عشان ما أحد يجرّب كلمات المرور على حسابات كثيرة.</li>
+   <li><b>المتصفح:</b> رؤوس تمنع تضمين الموقع داخل مواقع ثانية وتمنع تخمين أنواع الملفات. أي نص يكتبه المستخدم يُعرض كنص، ما ينفّذ كـ HTML.</li>
+   <li><b>كلمات المرور:</b> مشفّرة بـ bcrypt، والجلسة تتجدد عند الدخول وتنبطل عند الخروج.</li>
+  </ul>
+ </div>
+ <div class="sheet">
+  <h2 style="font-size:24px">الفحص المستمر</h2>
+  <p style="margin-bottom:.6em">كل يوم الساعة <b>8 مساءً</b> يشتغل فحص تلقائي على جهازك، وإذا الجهاز مطفي يشتغل أول ما يرجع:</p>
+  <ul>
+   <li>ثغرات مكتبات PHP وJS المعروفة</li>
+   <li>كل الاختبارات، ومنها 10 اختبارات أمان تحاول تخترق الموقع</li>
+   <li>التأكد إن وضع التصحيح مطفي خارج جهازك</li>
+  </ul>
+  <p style="margin-top:.8em">إذا فشل أي شي تطلع لك رسالة تنبيه. وللمراجعة الأعمق معي اكتب <code class="m">/site-audit</code>.</p>
+  <p class="hand" style="margin:0">آخر نتيجة: storage/logs/security-check-latest.txt</p>
+ </div>
+</div></section>
+
+</body>
+</html>
